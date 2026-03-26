@@ -14,7 +14,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // 创建窗口
+        window = UIWindow(frame: UIScreen.main.bounds)
+        
+        // 创建最简单的测试视图控制器
+        let viewController = MinimalViewController()
+        
+        // 设置根视图控制器
+        window?.rootViewController = viewController
+        window?.makeKeyAndVisible()
+        
         return true
     }
 

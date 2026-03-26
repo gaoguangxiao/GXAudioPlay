@@ -12,6 +12,7 @@ import GGXSwiftExtension
 
 /// A utility class to manage audio playback using AVAudioPlayer.
 public class AVAudioPlayerService: NSObject, GXAudioPlayerProtocol {
+    public var isURLEncode: Bool = false
     
     public var track: String = ""
     

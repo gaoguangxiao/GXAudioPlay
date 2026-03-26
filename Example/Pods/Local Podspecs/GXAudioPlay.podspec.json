@@ -1,8 +1,8 @@
 {
   "name": "GXAudioPlay",
-  "version": "0.8.0",
-  "summary": "change：提供音频播放Data",
-  "description": "TODO: Add long description of the pod here.",
+  "version": "0.9.0",
+  "summary": "change：播放音频循环问题",
+  "description": "GXAudioPlay is a comprehensive audio playback library for iOS that supports local audio files, network audio streaming, and real-time audio data playback. It provides a simple and flexible API for audio playback with features like volume control, playback speed adjustment, and audio streaming capabilities.",
   "homepage": "https://github.com/gaoguangxiao",
   "license": {
     "type": "MIT",
@@ -13,13 +13,17 @@
   },
   "source": {
     "git": "https://github.com/gaoguangxiao/GXAudioPlay.git",
-    "tag": "0.8.0"
+    "tag": "0.9.0"
   },
   "swift_versions": "5.0",
   "platforms": {
     "ios": "12.0"
   },
   "source_files": "GXAudioPlay/Classes/**/*",
+  "frameworks": [
+    "AVFoundation",
+    "AudioToolbox"
+  ],
   "dependencies": {
     "RxCocoa": [],
     "GGXSwiftExtension": []

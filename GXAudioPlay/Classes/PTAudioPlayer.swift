@@ -27,6 +27,8 @@ public class PTAudioPlayer: NSObject {
     
     public var status : PTAudioPlayerEvent = .None
     
+    public var isURLEncode: Bool = false
+    
     public var disposeBag = DisposeBag()
     //播放器速度
     public var playSpeed: Float = 1.0
@@ -357,11 +359,51 @@ extension PTAudioPlayer: GXAudioPlayerProtocol {
 //        startTime = Date()
     }
     
+    func encodeLocalOrRemoteForUrl(url: String) -> URL? {
+        let canUseCache = FileManager.default.fileExists(atPath: url)
+        var audioUrl: URL?
+        if canUseCache {
+            var fileUrl : URL?
+            if #available(iOS 16.0, *) {
+                fileUrl = URL(filePath: url)
+            } else {
+                // Fallback on earlier versions
+                fileUrl = URL(fileURLWithPath: url)
+            }
+            audioUrl = fileUrl
+        } else {
+            //判断某些url不需要编码
+//            guard let escapedURLString = url.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) else {
+//                return nil
+//            }
+//            let escapedURLString = self.encodeUrlExceptParams(url)
+            audioUrl = URL(string: url)
+        }
+        return audioUrl
+    }
+    
+//    func encodeUrlExceptParams(_ urlString: String) -> String {
+//        // 1. 查找查询参数开始的位置
+//        guard let questionMarkRange = urlString.range(of: "?") else {
+//            // 如果没有查询参数，编码整个URL
+//            return urlString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? urlString
+//        }
+//        
+//        // 2. 分割URL为两部分
+//        let beforeQuery = String(urlString[..<questionMarkRange.lowerBound])  // "?" 之前的部分
+//        let queryString = String(urlString[questionMarkRange.lowerBound...]) // 从 "?" 开始的部分
+//        
+//        // 3. 只编码 "?" 之前的部分
+//        let encodedBefore = beforeQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? beforeQuery
+//        
+//        // 4. 查询参数部分保持原样
+//        return encodedBefore + queryString
+//    }
+    
     public func replay(url: String) throws {
         
-        
-        let audioUrl =  url.encodeLocalOrRemoteForUrl
-        
+        let audioUrl = self.encodeLocalOrRemoteForUrl(url: url)
+//        print("audioUrl:\(audioUrl)")
         guard let audioUrl else {
             throw NSError(domain: "url error", code: -1)
         }

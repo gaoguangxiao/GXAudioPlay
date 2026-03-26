@@ -1,6 +1,6 @@
 PODS:
   - GGXSwiftExtension (0.8.6)
-  - GXAudioPlay (0.8.0):
+  - GXAudioPlay (0.9.0):
     - GGXSwiftExtension
     - RxCocoa
   - RxCocoa (6.9.0):
@@ -27,7 +27,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   GGXSwiftExtension: ec270cce3e40ffbad855744b63d73ed6584fd639
-  GXAudioPlay: 1f4559209cabc9ec5d3ae8d844deab973d4377ef
+  GXAudioPlay: 40915a1f35c3c48e9b3af171d66cf54f26a318d2
   RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
   RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
   RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9

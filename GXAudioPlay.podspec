@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'GXAudioPlay'
-  s.version          = '0.8.4'
+  s.version          = '0.9.0'
   s.summary          = 'change：播放音频循环问题'
 
 # This description is used to generate tags and improve search results.
@@ -18,7 +18,7 @@ Pod::Spec.new do |s|
 #   * Finally, don't worry about the indent, CocoaPods strips it!
 
   s.description      = <<-DESC
-TODO: Add long description of the pod here.
+GXAudioPlay is a comprehensive audio playback library for iOS that supports local audio files, network audio streaming, and real-time audio data playback. It provides a simple and flexible API for audio playback with features like volume control, playback speed adjustment, and audio streaming capabilities.
                        DESC
 
   s.homepage         = 'https://github.com/gaoguangxiao'
@@ -39,8 +39,7 @@ TODO: Add long description of the pod here.
   # }
 
   # s.public_header_files = 'Pod/Classes/**/*.h'
-  # s.frameworks = 'UIKit', 'MapKit'
-  # s.dependency 'AFNetworking', '~> 2.3'
+  s.frameworks = 'AVFoundation', 'AudioToolbox'
   s.dependency 'RxCocoa'
   s.dependency 'GGXSwiftExtension'
   

@@ -126,14 +126,14 @@ class AVPlayerVc: UIViewController {
         ////        try? play?.play(url: "https://file.risekid.cn/book/165/2/1/1.mp3")
         ///
         do {
-            try play?.play(url: "ttps://qa3.risekid.cn/static/sound_203_3.5cbdfaf2.mp3")
+            try play?.play(url: "https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio%2Feffect%2F05d33eed3af0cadfec74fd214ac21f8a_1770261486877_795.mp3?Expires=1770347886&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=NhV21l4g%2F6HtgiU5rkY0DV8sVOo%3D")
         } catch  {
             print("play \(error)")
         }
         //        try?
         //        audioControlBtn.setTitle("暂停播放", for: .normal)
         
-                startTimer()
+//                startTimer()
     }
     
     func startTimer() {

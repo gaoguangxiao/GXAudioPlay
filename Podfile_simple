@@ -1,0 +1,12 @@
+target 'GXAudioPlay' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for GXAudioPlay
+  pod 'RxSwift', '~> 6.0'
+  pod 'RxCocoa', '~> 6.0'
+  pod 'SnapKit', '~> 5.0'
+  
+  # 音频流播放库
+  pod 'AudioStreamer', '~> 9.0'
+end
